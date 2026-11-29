@@ -78,10 +78,9 @@ a:hover { color: var(--lime-ink); }
 .row-icon { font-size: 24px; }
 .row-body p { margin: 0 0 22px; color: var(--ink-muted); max-width: var(--measure); }
 .about-text { font-size: 18px; font-weight: 400; line-height: 1.45; margin: 20px 0 0; max-width: 620px; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 24px; margin: 40px 0 20px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; row-gap: 32px; margin: 40px 0 20px; align-items: start; }
 .stat-n { font-size: 72px; font-weight: 700; line-height: 1; color: var(--lime-ink); }
-.stat-n-sm { font-size: 36px; line-height: 1.1; color: var(--ink); }
-.stat-label { font-weight: 600; margin-top: 8px; }
+.stat-label { font-weight: 700; font-size: 14px; line-height: 1.45; margin-top: 10px; }
 
 /* flying portrait card */
 .fly { position: absolute; z-index: 5; perspective: 1600px; pointer-events: none; transition: opacity .3s; }
@@ -253,6 +252,7 @@ a:hover { color: var(--lime-ink); }
   .nav-links { display: none; }
   .row-title { font-size: 22px; }
   .stat-n { font-size: 56px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

@@ -12,10 +12,10 @@ const HELP = [
 ];
 
 const STATS = [
-  { n: '2+', label: 'Years shipping SaaS' },
-  { n: '5', label: 'Products designed end to end' },
-  { n: '3', label: 'Markets: VN, AU, US' },
-  { n: 'AI · Fin · Health', label: 'Domains', small: true },
+  { n: '2+', label: 'Years designing' },
+  { n: '10+', label: 'Projects' },
+  { n: '5+', label: 'Markets: VN, AU, US, ID, PH' },
+  { n: '3+', label: 'Domains: AI\u00a0·\u00a0Fin\u00a0·\u00a0Health' },
 ];
 
 const SKILLS = ['UX research', 'Information architecture', 'Design systems', 'Prototyping in code', 'Figma', 'Claude'];
@@ -96,7 +96,7 @@ export default function Home() {
           <div className="stats">
             {STATS.map((s) => (
               <div key={s.label}>
-                <div className={`d stat-n${s.small ? ' stat-n-sm' : ''}`}>{s.n}</div>
+                <div className="d stat-n">{s.n}</div>
                 <div className="stat-label">{s.label}</div>
               </div>
             ))}
