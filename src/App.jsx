@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import Nav from './components/Nav.jsx';
+import Loader from './components/Loader.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import CaseStudy from './pages/CaseStudy.jsx';
@@ -36,6 +37,7 @@ function ScrollManager() {
 export default function App() {
   return (
     <>
+      <Loader />
       <a className="skip" href="#main">Skip to content</a>
       <ScrollManager />
       <Nav />

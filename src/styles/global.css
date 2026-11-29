@@ -240,6 +240,25 @@ a:hover { color: var(--lime-ink); }
   .post-body .duo-row, .post-body .cmp { grid-template-columns: 1fr; }
 }
 
+
+/* ---------- loading screen (first visit per session) ---------- */
+.loader { position: fixed; inset: 0; z-index: 100; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform .7s cubic-bezier(.7, 0, .3, 1), opacity .5s ease .2s; }
+.loader.is-leaving { transform: translateY(-100%); opacity: 0; }
+.loader-center { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.loader-avatar { position: relative; animation: float 2.4s ease-in-out infinite; }
+.loader-avatar img { display: block; width: 132px; height: 132px; border-radius: 50%; background: #fff; border: 1px solid var(--line); }
+.loader-dot { position: absolute; right: 10px; bottom: 10px; width: 16px; height: 16px; }
+.loader.is-done .loader-avatar { animation: pop .45s cubic-bezier(.2, .9, .25, 1.3); }
+.loader-msg { margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1; text-align: center; animation: msg-in .35s cubic-bezier(.2, .8, .2, 1); }
+.loader-bottom { position: absolute; left: 50%; bottom: 48px; width: min(480px, calc(100vw - 48px)); transform: translateX(-50%); display: flex; flex-direction: column; gap: 12px; }
+.loader-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 13px; color: var(--ink-muted); }
+.loader-pct { font-family: var(--font-display); font-weight: 700; font-size: 28px; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.loader-bar { height: 6px; border-radius: 6px; background: var(--surface-alt); overflow: hidden; }
+.loader-bar i { display: block; height: 100%; background: var(--lime); border-radius: 6px; transform-origin: left; box-shadow: inset 0 0 0 1px rgba(24, 24, 24, .12); }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes msg-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
 /* ---------- responsive ---------- */
 @media (max-width: 720px) {
   .nav-links, .nav-contact { display: none; }
