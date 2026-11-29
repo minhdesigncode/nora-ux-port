@@ -12,8 +12,8 @@
   --on-lime: #181818;
   --lime-ink: #4a6600;    /* when lime has to be text on white */
 
-  --font-display: Antonio, 'Arial Narrow', sans-serif;
-  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-sans: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --space-1: 4px;
   --space-2: 8px;
