@@ -46,7 +46,7 @@ a:hover { color: var(--lime-ink); }
 /* fixed width so the links never reflow while the bar narrows; the bar clips them */
 .nav-full { flex: none; width: calc(var(--nav-w) - 58px); display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-left: 16px; opacity: 1; transition: opacity .25s ease .25s, transform .35s ease .2s; }
 .is-collapsed .nav-full { opacity: 0; transform: translateX(-12px); visibility: hidden; pointer-events: none; transition: opacity .15s ease, transform .2s ease, visibility 0s linear .2s; }
-.nav-links { display: flex; gap: 24px; font-size: 14px; }
+.nav-links { flex: 1; display: flex; justify-content: center; gap: 24px; font-size: 14px; }
 .nav-links a { text-decoration: none; }
 .nav-pill { position: absolute; top: 0; bottom: 0; left: 0; width: max-content; display: flex; align-items: center; gap: 10px; padding: 0 20px 0 6px; font-size: 14px; white-space: nowrap; text-decoration: none; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity .12s ease; }
 .nav-pill:hover { color: var(--ink); }
