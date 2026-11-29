@@ -1,0 +1,37 @@
+/* Minh Nguyen — design tokens. Source of truth: the "Minh Nguyen — Portfolio Design System" artifact. */
+:root {
+  --surface: #ffffff;
+  --surface-alt: #f5f5f5;
+  --surface-inverse: #181818;
+  --ink: #181818;
+  --ink-muted: #5c5c5c;
+  --on-inverse: #ffffff;
+  --line: #e5e5e5;
+  --line-strong: #181818;
+  --lime: #d4ff3a;        /* fill only, never text on white */
+  --on-lime: #181818;
+  --lime-ink: #4a6600;    /* when lime has to be text on white */
+
+  --font-display: Antonio, 'Arial Narrow', sans-serif;
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  --radius-sm: 8px;
+  --radius-md: 20px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  --container-max: 1280px;
+  --measure: 560px;
+  --glass: rgba(255, 255, 255, 0.62);
+}

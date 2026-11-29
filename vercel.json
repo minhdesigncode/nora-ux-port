@@ -1,0 +1,17 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/medscore", "destination": "/healthcare", "permanent": false },
+    { "source": "/medscore/", "destination": "/healthcare", "permanent": false },
+    { "source": "/heathcare", "destination": "/healthcare", "permanent": false },
+    { "source": "/heathcare/", "destination": "/healthcare", "permanent": false },
+    { "source": "/medscore/healthcare-case-study.pdf", "destination": "/healthcare/healthcare-case-study.pdf", "permanent": false },
+    { "source": "/resume", "destination": "/resume.pdf", "permanent": false },
+    { "source": "/resume/", "destination": "/resume.pdf", "permanent": false },
+    { "source": "/about", "destination": "/#about", "permanent": false },
+    { "source": "/about/", "destination": "/#about", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/((?!assets/|healthcare/healthcare-case-study\\.pdf|resume\\.pdf|favicon\\.png).*)", "destination": "/index.html" }
+  ]
+}
