@@ -127,6 +127,7 @@ a:hover { color: var(--lime-ink); }
 .thumb { position: relative; aspect-ratio: 16 / 10; background: var(--surface-alt); border-radius: var(--radius-md); overflow: hidden; transition: transform .2s ease-out; }
 .pcard:hover .thumb { transform: translateY(-4px); }
 .thumb img, .thumb video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb-contain img { object-fit: contain; object-position: center bottom; }
 .chip-status { position: absolute; z-index: 1; top: 20px; left: 20px; font-size: 13px; letter-spacing: .6px; background: var(--lime); color: var(--on-lime); padding: 7px 14px; border-radius: var(--radius-pill); }
 .pcard-meta { font-size: 14px; color: var(--ink-muted); }
 .pcard-meta-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 20px; }

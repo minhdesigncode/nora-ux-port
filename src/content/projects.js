@@ -10,6 +10,8 @@ export const projects = [
     tags: ['Healthcare', 'Web app', 'Admin portals'],
     status: 'Shipped',
     image: '/assets/img/thumbs/medscore.jpg',
+    fit: 'contain', // 16:9 art in a 16:10 frame: show it whole, anchored to the bottom
+    bg: '#1734ce',
     alt: 'Healthcare app screens: login, identity check, patient info and status',
   },
   {
@@ -21,6 +23,8 @@ export const projects = [
     tags: ['Dashboard', 'Design system'],
     status: 'MVP live',
     image: '/assets/img/thumbs/coco.jpg',
+    fit: 'contain', // 16:9 art in a 16:10 frame: show it whole, anchored to the bottom
+    bg: '#fefaee',
     alt: 'Coco AI dashboard on a laptop',
   },
   {
@@ -31,6 +35,8 @@ export const projects = [
     desc: 'Settings, business management and billing for an AI bookkeeping and tax workspace.',
     tags: ['SaaS', 'Information architecture'],
     image: '/assets/img/thumbs/dynatax.jpg',
+    fit: 'contain', // 16:9 art in a 16:10 frame: show it whole, anchored to the bottom
+    bg: '#00373e',
     alt: 'DynaTax platform case study cover',
   },
   {

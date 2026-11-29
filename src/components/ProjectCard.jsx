@@ -18,7 +18,7 @@ function Thumb({ project, featured }) {
     return () => io.disconnect();
   }, []);
   return (
-    <div className={`thumb${featured ? ' thumb-featured' : ''}`}>
+    <div className={`thumb${featured ? ' thumb-featured' : ''}${project.fit === 'contain' ? ' thumb-contain' : ''}`} style={project.bg ? { background: project.bg } : undefined}>
       {project.status && <span className="d chip-status">{project.status}</span>}
       {project.video ? (
         <video ref={ref} src={project.video} poster={project.image} muted loop playsInline preload="metadata" aria-label={project.alt} />
