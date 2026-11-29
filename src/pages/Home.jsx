@@ -38,7 +38,7 @@ export default function Home() {
     <div ref={wrapRef} className="home">
       <FlyingCard wrapRef={wrapRef} slotRefs={slotRefs} />
 
-      {/* HERO */}
+      {/* HERO: "Product" and "Designer" share one baseline row around the photo; the lead sits under "Designer". */}
       <section id="top" className="container hero">
         <div className="hero-left">
           <p className="d hero-name">Minh Nguyen</p>
@@ -46,10 +46,10 @@ export default function Home() {
             Product <span className="sr-only">designer</span>
           </h1>
         </div>
-        <div ref={slot0} className="slot" aria-hidden="true" />
-        <div className="hero-right">
-          <p className="d hero-word" aria-hidden="true">Designer</p>
-          <p className="lead">
+        <div ref={slot0} className="slot hero-slot" aria-hidden="true" />
+        <p className="d hero-word hero-word-right" aria-hidden="true">Designer</p>
+        <div className="hero-copy">
+          <p className="lead hero-lead">
             Product Designer turning complex healthtech, fintech, and SaaS problems into <span className="mark">shipped products</span> 3x faster with AI-powered workflows.
           </p>
           <div className="row-actions">

@@ -33,6 +33,7 @@ export default function Nav() {
           <Link to="/#work">Work</Link>
           <Link to="/#process">Process</Link>
           <Link to="/#about">About</Link>
+          <Link to="/blog">Blog</Link>
         </div>
         <a className="btn btn-primary btn-sm" href="#contact">Contact</a>
       </nav>
