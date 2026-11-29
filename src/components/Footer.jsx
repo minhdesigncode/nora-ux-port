@@ -17,6 +17,7 @@ export default function Footer() {
         </h2>
         <div className="row-actions">
           <a className="btn btn-accent" href={`mailto:${EMAIL}`} onClick={() => trackEmail(EMAIL)}>{EMAIL}</a>
+          <a className="btn btn-outline-light" href="https://www.linkedin.com/in/ngocminh070801/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
           <a className="btn btn-outline-light" href="/resume.pdf" target="_blank" rel="noopener" onClick={() => trackResume('Resume (footer)')}>Resume ↗</a>
         </div>
         <div className="contact-foot">
