@@ -50,6 +50,26 @@
       "source": "/healthcare/healthcare-case-study.pdf",
       "destination": "/assets/pdf/healthcare-case-study.pdf",
       "permanent": false
+    },
+    {
+      "source": "/shots",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/shots/",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/works",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/works/",
+      "destination": "/#work",
+      "permanent": false
     }
   ],
   "rewrites": [
