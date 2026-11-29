@@ -4,6 +4,8 @@ import Nav from './components/Nav.jsx';
 import Footer from './components/Footer.jsx';
 import Home from './pages/Home.jsx';
 import CaseStudy from './pages/CaseStudy.jsx';
+import Blog from './pages/Blog.jsx';
+import BlogPost from './pages/BlogPost.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { pageView } from './lib/analytics.js';
 
@@ -40,6 +42,8 @@ export default function App() {
       <main id="main">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/:slug" element={<CaseStudy />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
