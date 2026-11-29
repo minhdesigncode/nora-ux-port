@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import FlyingCard from '../components/FlyingCard.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
+import CountUp from '../components/CountUp.jsx';
 import { projects } from '../content/projects.js';
 import { trackResume } from '../lib/analytics.js';
 
@@ -96,7 +97,7 @@ export default function Home() {
           <div className="stats">
             {STATS.map((s) => (
               <div key={s.label}>
-                <div className="d stat-n">{s.n}</div>
+                <div className="d stat-n"><CountUp value={s.n} /></div>
                 <div className="stat-label">{s.label}</div>
               </div>
             ))}
