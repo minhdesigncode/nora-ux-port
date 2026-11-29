@@ -1,4 +1,7 @@
 import { trackEmail, trackResume } from '../lib/analytics.js';
+import TypingTag from './TypingTag.jsx';
+
+const WORDS = ['human', 'intuitive', 'invisible'];
 
 export const EMAIL = 'nngocminh.work@gmail.com';
 
@@ -8,9 +11,9 @@ export default function Footer() {
     <footer id="contact" className="contact">
       <div className="contact-band">
         <h2 className="d contact-title">
-          Let's make complex
+          Let's make complex things
           <br />
-          things <span className="contact-hl">clear</span>
+          feel <TypingTag words={WORDS} />
         </h2>
         <div className="row-actions">
           <a className="btn btn-accent" href={`mailto:${EMAIL}`} onClick={() => trackEmail(EMAIL)}>{EMAIL}</a>

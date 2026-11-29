@@ -122,8 +122,11 @@ a:hover { color: var(--lime-ink); }
 /* ---------- contact band (every page) ---------- */
 .contact { padding: 128px 24px 24px; }
 .contact-band { max-width: 1232px; margin: 0 auto; background: var(--surface-inverse); color: var(--on-inverse); border-radius: var(--radius-lg); padding: 80px 64px 40px; }
-.contact-title { font-size: clamp(56px, 8vw, 120px); font-weight: 700; line-height: .92; margin: 0; }
-.contact-hl { background: var(--lime); color: var(--on-lime); padding: 0 .12em; border-radius: 12px; }
+.contact-title { font-size: clamp(40px, 6.4vw, 96px); font-weight: 700; line-height: .92; margin: 0; }
+.type-tag { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.04em; color: var(--lime); white-space: nowrap; font-size: .86em; }
+.type-box { display: inline-block; text-align: left; }
+.type-caret { display: inline-block; width: .08em; height: .9em; margin-left: .03em; vertical-align: -0.08em; background: var(--lime); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 .contact .row-actions { margin-top: 40px; }
 .contact-foot { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 80px; padding-top: 24px; border-top: 1px solid #3a3a3a; font-size: 14px; color: #a3a3a3; }
 
