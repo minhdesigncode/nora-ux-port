@@ -286,8 +286,11 @@ a:hover { color: var(--lime-ink); }
   .hero-name { font-size: 28px; }
   .hero-left { justify-self: start; }
   .hero .slot { justify-self: center; width: min(320px, 80vw); }
-  .split { padding-top: 112px; }
-  .split-side .slot { width: min(320px, 80vw); }
+  .split { padding-top: 72px; }
+  .split-side { display: none; }
+  .hero .hero-photo { width: 100%; max-width: 420px; justify-self: start; }
+  .hero-photo { margin: 40px 0 0; border-radius: var(--radius-md); overflow: hidden; background: var(--surface-alt); }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 }
 @media (max-width: 860px) {
   .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -300,7 +303,7 @@ a:hover { color: var(--lime-ink); }
 }
 @media (max-width: 560px) {
   .work, .freelance-wrap { padding-top: 96px; }
-  .split { padding-top: 96px; gap: 40px; }
+  .split { padding-top: 64px; gap: 40px; }
   .contact { padding: 96px 12px 12px; }
   .section-head { margin-bottom: 32px; }
   .grid-2 { margin-top: 56px; gap: 48px; }

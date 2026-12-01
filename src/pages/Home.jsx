@@ -21,6 +21,19 @@ const STATS = [
 
 const SKILLS = ['UX research', 'Information architecture', 'Design systems', 'Prototyping in code', 'Figma', 'Claude'];
 
+// Below 960px the layout is one column: the flying card has nowhere to travel, so the photo just sits in the hero.
+const STACKED_MQ = '(max-width: 960px)';
+function useStacked() {
+  const [m, setM] = useState(() => typeof window !== 'undefined' && window.matchMedia(STACKED_MQ).matches);
+  useEffect(() => {
+    const mq = window.matchMedia(STACKED_MQ);
+    const on = () => setM(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  return m;
+}
+
 export default function Home() {
   const wrapRef = useRef(null);
   const slot0 = useRef(null);
@@ -34,10 +47,11 @@ export default function Home() {
   }, []);
 
   const [featured, ...rest] = projects;
+  const stacked = useStacked();
 
   return (
     <div ref={wrapRef} className="home">
-      <FlyingCard wrapRef={wrapRef} slotRefs={slotRefs} />
+      {!stacked && <FlyingCard wrapRef={wrapRef} slotRefs={slotRefs} />}
 
       {/* HERO: "Product" and "Designer" share one baseline row around the photo; the lead sits under "Designer". */}
       <section id="top" className="container hero">
@@ -47,7 +61,13 @@ export default function Home() {
             Product <span className="sr-only">designer</span>
           </h1>
         </div>
-        <div ref={slot0} className="slot hero-slot" aria-hidden="true" />
+        {stacked ? (
+          <figure className="slot hero-slot hero-photo">
+            <img src="/assets/img/portrait.jpg" alt="Minh Nguyen at Google Singapore" />
+          </figure>
+        ) : (
+          <div ref={slot0} className="slot hero-slot" aria-hidden="true" />
+        )}
         <p className="d hero-word hero-word-right" aria-hidden="true">Designer</p>
         <div className="hero-copy">
           <p className="lead hero-lead">
