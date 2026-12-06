@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import Nav from './components/Nav.jsx';
 import Loader from './components/Loader.jsx';
 import Footer from './components/Footer.jsx';
+import ThemeSwitch from './components/ThemeSwitch.jsx';
 import Home from './pages/Home.jsx';
 import CaseStudy from './pages/CaseStudy.jsx';
 import Blog from './pages/Blog.jsx';
@@ -51,6 +52,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <ThemeSwitch />
     </>
   );
 }

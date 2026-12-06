@@ -17,6 +17,10 @@
     <meta property="og:description" content="Healthtech, fintech and SaaS, from research to shipped product." />
     <meta property="og:image" content="/assets/img/portrait.jpg" />
     <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Light by default; a visitor's choice is remembered. Runs before paint so there is no flash.
+      try { if (localStorage.getItem('mn_theme') === 'dark') { document.documentElement.dataset.theme = 'dark'; document.querySelector('meta[name=theme-color]').content = '#111111'; } } catch (e) {}
+    </script>
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="preload" href="/assets/img/avatar.webp" as="image" type="image/webp" />
   </head>
