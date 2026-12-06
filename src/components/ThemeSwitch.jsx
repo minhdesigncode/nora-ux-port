@@ -55,11 +55,11 @@ export default function ThemeSwitch() {
 
   return (
     <div className={`theme-switch glass${hidden ? ' is-hidden' : ''}`} role="group" aria-label="Colour theme">
-      <button type="button" aria-pressed={theme === 'light'} onClick={() => choose('light')}>
-        <Sun /> Light
+      <button type="button" aria-pressed={theme === 'light'} aria-label="Light theme" title="Light" onClick={() => choose('light')}>
+        <Sun />
       </button>
-      <button type="button" aria-pressed={theme === 'dark'} onClick={() => choose('dark')}>
-        <Moon /> Dark
+      <button type="button" aria-pressed={theme === 'dark'} aria-label="Dark theme" title="Dark" onClick={() => choose('dark')}>
+        <Moon />
       </button>
     </div>
   );
