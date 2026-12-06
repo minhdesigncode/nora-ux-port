@@ -19,6 +19,7 @@ export default function BlogPost() {
   return (
     <article className="container post">
       <header className="post-head">
+        <Link to="/blog" className="muted-link post-back">← All notes</Link>
         <p className="note-meta">
           {p.date} · {p.readTime}
           {p.tags && <span className="post-tags">{p.tags}</span>}
