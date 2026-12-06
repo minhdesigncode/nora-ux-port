@@ -35,3 +35,19 @@
   --measure: 560px;
   --glass: rgba(255, 255, 255, 0.62);
 }
+
+/* Dark theme: values from the design system's Dark column. Lime stays a fill; on dark it can also be text. */
+:root { color-scheme: light; }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #111111;
+  --surface-alt: #1c1c1c;
+  --surface-inverse: #f5f5f2;
+  --ink: #f5f5f2;
+  --ink-muted: #a3a3a3;
+  --on-inverse: #181818;
+  --line: #2e2e2e;
+  --line-strong: #f5f5f2;
+  --lime-ink: #d4ff3a;
+  --glass: rgba(17, 17, 17, 0.62);
+}
