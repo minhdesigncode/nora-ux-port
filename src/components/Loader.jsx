@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const KEY = 'mn_loaded';
 // Greetings change with time (about 0.65s each) so each one is readable; the last one shows while the bar completes.
@@ -27,6 +27,15 @@ export default function Loader() {
   const ready = useRef(false);
   const [elapsed, setElapsed] = useState(0);
   const [finishing, setFinishing] = useState(false);
+
+  // While the loader is up, the page waits underneath (hidden); on exit it fades in, staggered.
+  useLayoutEffect(() => {
+    if (skip) return undefined;
+    document.documentElement.dataset.loading = '';
+    return () => {
+      delete document.documentElement.dataset.loading;
+    };
+  }, [skip]);
 
   useEffect(() => {
     if (skip) return undefined;
@@ -80,15 +89,23 @@ export default function Loader() {
       } catch {
         /* private mode: show again next time, harmless */
       }
-      const t = setTimeout(() => setPhase('leaving'), 450);
+      const t = setTimeout(() => setPhase('leaving'), 350);
       return () => clearTimeout(t);
     }
     if (phase === 'leaving') {
+      // crossfade: the loader dissolves while the page rises in behind it
+      const root = document.documentElement;
+      delete root.dataset.loading;
+      root.dataset.revealing = '';
+      const r = setTimeout(() => delete root.dataset.revealing, 1600);
       const t = setTimeout(() => {
         setPhase('gone');
         document.documentElement.style.overflow = '';
-      }, 700);
-      return () => clearTimeout(t);
+      }, 900);
+      return () => {
+        clearTimeout(t);
+        clearTimeout(r);
+      };
     }
     return undefined;
   }, [phase]);

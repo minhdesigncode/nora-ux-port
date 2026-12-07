@@ -247,8 +247,26 @@ a:hover { color: var(--lime-ink); }
 
 
 /* ---------- loading screen (first visit per session) ---------- */
-.loader { position: fixed; inset: 0; z-index: 100; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform .7s cubic-bezier(.7, 0, .3, 1), opacity .5s ease .2s; }
-.loader.is-leaving { transform: translateY(-100%); opacity: 0; }
+.loader { position: fixed; inset: 0; z-index: 100; background: var(--surface); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .7s cubic-bezier(.4, 0, .2, 1) .2s; }
+.loader.is-leaving { opacity: 0; pointer-events: none; }
+.loader-center, .loader-bottom { transition: opacity .4s ease, transform .6s cubic-bezier(.4, 0, .2, 1), filter .6s ease; }
+.loader.is-leaving .loader-center { opacity: 0; transform: scale(.94); filter: blur(6px); }
+.loader.is-leaving .loader-bottom { opacity: 0; transform: translate(-50%, 10px); }
+
+/* page reveal behind the loader: hidden while loading, then fades and rises in, staggered */
+:root[data-loading] .nav-wrap, :root[data-loading] .hero > *, :root[data-loading] .hero ~ * { opacity: 0; transform: translateY(18px); }
+:root[data-loading] .fly { opacity: 0 !important; transform: translateY(24px) scale(.97); }
+:root[data-revealing] .nav-wrap, :root[data-revealing] .hero > *, :root[data-revealing] .hero ~ *, :root[data-revealing] .fly { transition: opacity .8s ease, transform 1s cubic-bezier(.2, .8, .2, 1); }
+:root[data-revealing] .nav-wrap { transition-delay: .25s; }
+:root[data-revealing] .hero > :nth-child(1) { transition-delay: .3s; }
+:root[data-revealing] .fly { transition-delay: .4s; }
+:root[data-revealing] .hero > :nth-child(3) { transition-delay: .45s; }
+:root[data-revealing] .hero > :nth-child(4) { transition-delay: .55s; }
+:root[data-revealing] .hero ~ * { transition-delay: .7s; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-loading] .nav-wrap, :root[data-loading] .hero > *, :root[data-loading] .hero ~ *, :root[data-loading] .fly { transform: none; }
+  .loader.is-leaving .loader-center { transform: none; filter: none; }
+}
 .loader-center { display: flex; flex-direction: column; align-items: center; gap: 28px; }
 .loader-avatar { position: relative; animation: float 2.4s ease-in-out infinite; }
 .loader-avatar img { display: block; width: 132px; height: 132px; border-radius: 50%; background: #fff; border: 1px solid var(--line); }
