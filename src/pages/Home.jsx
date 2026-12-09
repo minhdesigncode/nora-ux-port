@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import FlyingCard from '../components/FlyingCard.jsx';
 import ProjectCard from '../components/ProjectCard.jsx';
 import CountUp from '../components/CountUp.jsx';
+import NotesCarousel from '../components/NotesCarousel.jsx';
 import { projects } from '../content/projects.js';
 import { trackResume } from '../lib/analytics.js';
 
@@ -159,6 +160,9 @@ export default function Home() {
           <a className="btn btn-outline" href="#contact">Ask about a project →</a>
         </div>
       </section>
+
+      {/* NOTES */}
+      <NotesCarousel />
     </div>
   );
 }

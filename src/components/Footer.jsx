@@ -1,4 +1,4 @@
-import { trackEmail, trackResume } from '../lib/analytics.js';
+import { track, trackEmail, trackResume } from '../lib/analytics.js';
 import TypingTag from './TypingTag.jsx';
 
 const WORDS = ['human', 'intuitive', 'invisible'];
@@ -18,6 +18,8 @@ export default function Footer() {
         <div className="row-actions">
           <a className="btn btn-accent" href={`mailto:${EMAIL}`} onClick={() => trackEmail(EMAIL)}>{EMAIL}</a>
           <a className="btn btn-outline-light" href="https://www.linkedin.com/in/ngocminh070801/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a className="btn btn-outline-light" href="https://github.com/minhdesigncode" target="_blank" rel="noopener noreferrer" onClick={() => track('social_click', { network: 'github' })}>GitHub ↗</a>
+          <a className="btn btn-outline-light" href="https://www.instagram.com/norastudio.makes/" target="_blank" rel="noopener noreferrer" onClick={() => track('social_click', { network: 'instagram' })}>Instagram ↗</a>
           <a className="btn btn-outline-light" href="/resume.pdf" target="_blank" rel="noopener" onClick={() => trackResume('Resume (footer)')}>Resume ↗</a>
         </div>
         <div className="contact-foot">
