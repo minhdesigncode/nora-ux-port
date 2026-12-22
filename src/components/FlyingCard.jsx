@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 
 const TILT = [0, 5, -4]; // degrees per slot: hero, "what I can help with", about
 
+const MIN_TRAVEL = 320; // px of scroll a flip always gets, even when a tall screen shows both slots at once
+
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const ease = (t) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
 
@@ -27,11 +29,18 @@ export default function FlyingCard({ wrapRef, slotRefs }) {
         return { x: r.left - wr.left, y: r.top - wr.top, w: r.width, h: r.height, c: r.top + r.height / 2 };
       });
       const vc = window.innerHeight * 0.55;
+      // Scroll positions where the card leaves / reaches each slot. Never below 0, so the photo
+      // always faces forward at the top of the page, whatever the screen height.
+      const y = window.scrollY;
+      const at = (p) => p.c + y - vc;
+      const s0 = Math.max(0, at(P[0]));
+      const s1 = Math.max(s0 + MIN_TRAVEL, at(P[1]));
+      const s2 = Math.max(s1 + MIN_TRAVEL, at(P[2]));
       let i = 0;
-      let t = clamp((vc - P[0].c) / (P[1].c - P[0].c || 1));
+      let t = clamp((y - s0) / (s1 - s0));
       if (t >= 1) {
         i = 1;
-        t = clamp((vc - P[1].c) / (P[2].c - P[1].c || 1));
+        t = clamp((y - s1) / (s2 - s1));
       }
       const e = ease(t);
       const a = P[i];

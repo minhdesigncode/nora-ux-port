@@ -16,8 +16,8 @@ const HELP = [
 const STATS = [
   { n: '2+', label: 'Years designing' },
   { n: '10+', label: 'Projects' },
-  { n: '5+', label: 'Markets: VN, AU, US, ID, PH' },
-  { n: '3+', label: 'Domains: AI\u00a0·\u00a0Fin\u00a0·\u00a0Health' },
+  { n: '5', label: 'Markets: VN, AU, US, ID, PH' },
+  { n: '3', label: 'Domains: AI\u00a0·\u00a0Fin\u00a0·\u00a0Health' },
 ];
 
 const SKILLS = ['UX research', 'Information architecture', 'Design systems', 'Prototyping in code', 'Figma', 'Claude'];
@@ -72,7 +72,7 @@ export default function Home() {
         <p className="d hero-word hero-word-right" aria-hidden="true">Designer</p>
         <div className="hero-copy">
           <p className="lead hero-lead">
-            Product Designer turning complex healthtech, fintech, and SaaS problems into <span className="mark">shipped products</span> 3x faster with AI-powered workflows.
+            Product Designer turning complex healthtech, fintech, and SaaS problems into <span className="mark">shipped products</span> with AI-powered workflows. Cut patient enrolment from 22 steps to 5.
           </p>
           <div className="row-actions">
             <a className="btn btn-primary" href="#work">See the work →</a>
@@ -139,7 +139,7 @@ export default function Home() {
         <div className="section-head">
           <div>
             <h2 className="d h-section">Selected work</h2>
-            <p className="intro">Five products I designed, from research to shipped UI.</p>
+            <p className="intro">Three client products, one concept study and one bootcamp project.</p>
           </div>
         </div>
         <ProjectCard project={featured} featured />
